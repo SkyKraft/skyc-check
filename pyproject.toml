@@ -19,6 +19,10 @@ classifiers = [
 ]
 dependencies = ["numpy>=1.24"]
 
+[project.urls]
+Source = "https://github.com/SkyKraft/skyc-check"
+Issues = "https://github.com/SkyKraft/skyc-check/issues"
+
 [project.scripts]
 skyc-check = "skyc_check:main"
 

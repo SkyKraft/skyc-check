@@ -13,10 +13,10 @@ check the file itself rather than the design it came from.
 
 ## Install
 
-Python 3.10 or newer. It isn't on PyPI yet, so install it from GitHub:
+Python 3.10 or newer.
 
 ```bash
-pip install git+https://github.com/SkyKraft/skyc-check
+pip install skyc-check
 ```
 
 ## Use
@@ -80,6 +80,9 @@ pytest
 ```
 
 The tests build their own small shows. Please don't attach a client's show file to an issue.
+
+To release: change `__version__`, then push a tag such as `v0.1.1`. The Publish workflow does the
+rest.
 
 ## License
 
