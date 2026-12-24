@@ -1,0 +1,41 @@
+# Puts skyc-check on PyPI when a tag such as v0.1.0 is pushed. No password or token: PyPI trusts
+# this workflow, because its project's settings name it as a publisher.
+name: Publish
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.13"
+      - name: The tag matches the version
+        run: grep -qxF "__version__ = \"${GITHUB_REF_NAME#v}\"" src/skyc_check/__init__.py
+      - run: python -m pip install build twine pytest && python -m build && twine check --strict dist/*
+      - run: python -m pip install dist/*.whl && python -m pytest
+      - uses: actions/upload-artifact@v7
+        with:
+          name: dist
+          path: dist/
+
+  publish:
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    environment: pypi
+    permissions:
+      id-token: write  # proves to PyPI that this is that workflow
+    steps:
+      - uses: actions/download-artifact@v8
+        with:
+          name: dist
+          path: dist/
+      - uses: pypa/gh-action-pypi-publish@release/v1
