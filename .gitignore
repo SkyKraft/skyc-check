@@ -1,0 +1,7 @@
+.venv/
+__pycache__/
+*.pyc
+dist/
+.DS_Store
+# show files are clients' work: never commit one
+*.skyc

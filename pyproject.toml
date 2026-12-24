@@ -1,0 +1,32 @@
+[build-system]
+requires = ["hatchling>=1.27"]
+build-backend = "hatchling.build"
+
+[project]
+name = "skyc-check"
+dynamic = ["version"]
+description = "An independent second look at a .skyc drone show file: timing, spacing, speed and height as flown"
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "Omee Ganatra" }]
+requires-python = ">=3.10"
+keywords = ["drone-show", "skybrush", "skyc", "drones", "validation"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+]
+dependencies = ["numpy>=1.24"]
+
+[project.scripts]
+skyc-check = "skyc_check:main"
+
+[tool.hatch.version]
+path = "src/skyc_check/__init__.py"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/skyc_check"]
+
+[tool.hatch.build.targets.sdist]
+include = ["src", "tests"]
