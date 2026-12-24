@@ -11,6 +11,14 @@ check the file itself rather than the design it came from.
 > batteries, people or your site. Use it as well as Skybrush's own validation and your own
 > safety process, never instead of them.
 
+## Install
+
+Python 3.10 or newer. It isn't on PyPI yet, so install it from GitHub:
+
+```bash
+pip install git+https://github.com/SkyKraft/skyc-check
+```
+
 ## Use
 
 ```bash
